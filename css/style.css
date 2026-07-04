@@ -1,0 +1,106 @@
+/* ===== Base Layout ===== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page‑wide background (fix path from /css/style.css → ../img/...) */
+body {
+  background-image: url('../img/bg/bg4.jpg');
+  background-size: cover;
+}
+
+/* Let the global background show through sections */
+.hero,
+.news-grid,
+footer {
+  background: transparent;
+}
+
+.content-wrapper { flex: 1; }
+
+/* ===== Header ===== */
+header { background-color: #2C2A4A !important; }
+.logo { color: #D8CFC3; }
+.menu a { text-decoration: none; transition: color 0.3s ease; }
+.menu a:hover { color: #0dcaf0; }
+
+/* ===== Hero Section ===== */
+/* Remove per-section background so body bg is visible */
+.hero {
+  /* remove the line below if it exists in your file */
+  /* background-image: url('../img/bg/bg3.jpg'); */
+  background: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 50vh;
+}
+
+.hero h1 { font-size: 2.5rem; max-width: 80%; }
+.hero p.lead { max-width: 75%; }
+.text-section { margin-right: -20px; }
+@media (max-width: 768px) { .text-section { margin-right: 0; } }
+
+/* ===== “Glass” cards: see-through over page background ===== */
+.card {
+  background-color: rgba(255,255,255,0.5);  /* 50% transparent */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+/* ===== Upload/Preview (Invoices page) ===== */
+#drop-area { min-height: 500px; height: 100%; width: 100%; padding: 0; position: relative; }
+#file-preview { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#preview-frame, #preview-img { width: 100%; height: 100%; object-fit: contain; border: none; }
+#clear-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px; padding: 0; }
+
+/* ===== News & Updates Grid ===== */
+.news-grid .row > .col { display: grid; }
+
+/* Card uses its own background image (kept!), overlay provides tone */
+.news-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-position: center;
+  background-size: cover;
+  text-decoration: none;
+  overflow: hidden;
+  color: #fff;
+  transition: transform .15s ease;
+}
+.news-card:hover { transform: translateY(-2px); }
+
+/* Tone overlay (50% by default, solid on hover) */
+.news-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;                 /* 50% transparency */
+  transition: opacity .2s ease;
+  /* keep if you like the blend look; otherwise remove next line */
+  mix-blend-mode: multiply;
+}
+.news-card:hover .news-overlay { opacity: 1; }
+
+/* Content on top */
+.news-content { position: relative; z-index: 1; color: #fff; padding: 1.25rem; }
+.news-title { margin: 0 0 .5rem 0; font-weight: 700; line-height: 1.2; }
+.news-summary { margin: 0 0 .75rem 0; opacity: .95; }
+
+/* Tone palettes */
+.tone-blue   .news-overlay { background: linear-gradient(135deg, #0d6efd, #4dabf7); }
+.tone-green  .news-overlay { background: linear-gradient(135deg, #198754, #51cf66); }
+.tone-orange .news-overlay { background: linear-gradient(135deg, #fd7e14, #ffa94d); }
+.tone-purple .news-overlay { background: linear-gradient(135deg, #6f42c1, #b197fc); }
+
+/* Small screens: allow taller than square if needed */
+@media (max-width: 575.98px) {
+  .news-card { aspect-ratio: auto; min-height: 260px; }
+}
